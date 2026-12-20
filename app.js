@@ -264,10 +264,15 @@ function changeDay(delta) {
 }
 
 // ===== Вкладка «Замеры» =====
+// ===== Вкладка «Замеры» =====
+let editingDate = null; // null = новая запись, иначе — дата редактируемой
+
 function renderLog() {
   const el = document.getElementById('tab-log');
   const logs = store.get('logs', {});
-  const keys = Object.keys(logs).sort().reverse().slice(0, 14);
+  const keys = Object.keys(logs).sort().reverse().slice(0, 30);
+
+  const edit = editingDate ? logs[editingDate] || {} : {};
 
   let historyHtml = keys.map(k => {
     const d = logs[k];
@@ -276,7 +281,9 @@ function renderLog() {
     if (d.swellingAM >= 2) flags.push('отёк утро ≥2');
     if (d.swellingPM >= 2) flags.push('отёк вечер ≥2');
     return `<div class="history-item">
-      <div class="date">${fmtDate(new Date(k))}</div>
+      <div class="date">${fmtDate(new Date(k))}
+        <button onclick="editLog('${k}')" style="float:right; border:none; background:none; color:#2F5597; font-size:13px">✎</button>
+      </div>
       <div>КС левая: ${d.kneeLeft ?? '—'} см, правая: ${d.kneeRight ?? '—'} см</div>
       <div>Боль: ${d.pain ?? '—'}, отёк утро: ${d.swellingAM ?? '—'}, вечер: ${d.swellingPM ?? '—'}</div>
       <div>Минут на ногах: ${d.minutes ?? '—'}</div>
@@ -288,38 +295,45 @@ function renderLog() {
   el.innerHTML = `
     <form id="log-form">
       <label>Дата</label>
-      <input type="date" name="date" value="${todayKey()}">
+      <input type="date" name="date" value="${editingDate || todayKey()}" ${editingDate ? 'readonly' : ''}>
       <label>Колено к стене — левая, см</label>
-      <input type="number" step="0.5" name="kneeLeft">
+      <input type="number" step="0.5" name="kneeLeft" value="${edit.kneeLeft ?? ''}">
       <label>Колено к стене — правая, см</label>
-      <input type="number" step="0.5" name="kneeRight">
+      <input type="number" step="0.5" name="kneeRight" value="${edit.kneeRight ?? ''}">
       <label>Боль при ходьбе (0–3)</label>
-      <select name="pain"><option value="">—</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+      <select name="pain">
+        ${[ '', 0, 1, 2, 3 ].map(v => `<option value="${v}" ${edit.pain == v && v !== '' ? 'selected' : ''}>${v === '' ? '—' : v}</option>`).join('')}
+      </select>
       <label>Отёк утром (0–3)</label>
-      <select name="swellingAM"><option value="">—</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+      <select name="swellingAM">
+        ${[ '', 0, 1, 2, 3 ].map(v => `<option value="${v}" ${edit.swellingAM == v && v !== '' ? 'selected' : ''}>${v === '' ? '—' : v}</option>`).join('')}
+      </select>
       <label>Отёк вечером (0–3)</label>
-      <select name="swellingPM"><option value="">—</option><option>0</option><option>1</option><option>2</option><option>3</option></select>
+      <select name="swellingPM">
+        ${[ '', 0, 1, 2, 3 ].map(v => `<option value="${v}" ${edit.swellingPM == v && v !== '' ? 'selected' : ''}>${v === '' ? '—' : v}</option>`).join('')}
+      </select>
       <label>Минут на ногах</label>
-      <input type="number" name="minutes">
+      <input type="number" name="minutes" value="${edit.minutes ?? ''}">
       <label>Комментарий</label>
-      <textarea name="note" rows="2"></textarea>
-      <button type="submit">Сохранить</button>
+      <textarea name="note" rows="2">${edit.note || ''}</textarea>
+      <button type="submit">${editingDate ? 'Сохранить изменения' : 'Сохранить'}</button>
+      ${editingDate ? '<button type="button" onclick="cancelEdit()" style="margin-top:8px; width:100%; padding:12px; background:#eee; border:none; border-radius:8px">Отмена</button>' : ''}
     </form>
     <h3 style="margin-top:20px">История</h3>
     ${historyHtml}
     <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
-  <button onclick="exportData()" style="flex:1; padding:12px; background:#2F5597; color:white; border:none; border-radius:8px">Экспорт JSON</button>
-  <label style="flex:1; padding:12px; background:#fff; border:1px solid #ccc; border-radius:8px; text-align:center">
-    Импорт
-    <input type="file" accept=".json" onchange="importData(this.files[0])" style="display:none">
-  </label>
-</div>
+      <button onclick="exportData()" style="flex:1; padding:12px; background:#2F5597; color:white; border:none; border-radius:8px">Экспорт JSON</button>
+      <label style="flex:1; padding:12px; background:#fff; border:1px solid #ccc; border-radius:8px; text-align:center">
+        Импорт
+        <input type="file" accept=".json" onchange="importData(this.files[0])" style="display:none">
+      </label>
+    </div>
   `;
 
   el.querySelector('#log-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const dateKey = fd.get('date');
+    const dateKey = editingDate || fd.get('date');
     const logs = store.get('logs', {});
     logs[dateKey] = {
       ...(logs[dateKey] || {}),
@@ -332,8 +346,20 @@ function renderLog() {
       note: fd.get('note') || ''
     };
     store.set('logs', logs);
+    editingDate = null;
     renderLog();
   });
+}
+
+function editLog(dateKey) {
+  editingDate = dateKey;
+  renderLog();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelEdit() {
+  editingDate = null;
+  renderLog();
 }
 
 // ===== Вкладка «Прогресс» =====
