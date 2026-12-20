@@ -186,7 +186,6 @@ const fmtDate = (d) => d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 // ===== Вкладка «Сегодня» =====
-// ===== Вкладка «Сегодня» =====
 let currentOffset = 0; // 0 = сегодня, 1 = завтра, -1 = вчера
 
 function renderToday() {
@@ -222,7 +221,13 @@ function renderToday() {
     <div class="week-header"><h2>Неделя ${wk}</h2><p>Цель: ${plan.goal}</p></div>`;
 
   for (const [blockName, exercises] of Object.entries(plan.blocks)) {
-    html += `<div class="block"><h3>${blockName}</h3>`;
+    function blockEmoji(name) {
+  if (name.startsWith('УТРО')) return '🌅 ';
+  if (name.startsWith('ДЕНЬ')) return '☀️ ';
+  if (name.startsWith('ВЕЧЕР')) return '🌙 ';
+  return '';
+    }
+    html += `<div class="block"><h3>${blockEmoji(blockName)}${blockName}</h3>`;
     exercises.forEach((ex, idx) => {
       const key = `${wk}_${blockName}_${idx}`;
       const cur = dayLog.checklist[key] || '';
@@ -263,7 +268,6 @@ function changeDay(delta) {
   renderToday();
 }
 
-// ===== Вкладка «Замеры» =====
 // ===== Вкладка «Замеры» =====
 let editingDate = null; // null = новая запись, иначе — дата редактируемой
 
@@ -372,7 +376,8 @@ function renderProgress() {
   const startVal = first ? logs[first].kneeLeft : null;
   const lastVal = last ? logs[last].kneeLeft : null;
   const progress = (startVal && lastVal && 8 > startVal)
-    ? Math.min(100, (lastVal - startVal) / (8 - startVal) * 100) : null;
+    ? Math.min(100, (lastVal - startVal) / (8 - startVal) * 100) : 0;
+  const pct = Math.round(progress);
 
   const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
   let redDays = 0;
@@ -383,13 +388,27 @@ function renderProgress() {
     }
   });
 
+  // SVG-кольцо
+  const R = 54;
+  const C = 2 * Math.PI * R;
+  const offset = C * (1 - progress / 100);
+
   el.innerHTML = `
-    <div class="progress-card">
-      <div><strong>Последний замер:</strong> ${lastVal ?? '—'} см</div>
-      <div><strong>Старт:</strong> ${startVal ?? '—'} см</div>
-      <div><strong>Цель:</strong> 8 см</div>
-      <div class="progress-bar"><div style="width:${progress ?? 0}%"></div></div>
-      <div style="margin-top:4px">${progress != null ? Math.round(progress) + '%' : '—'}</div>
+    <div class="progress-card progress-ring-card">
+      <svg class="progress-ring" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="${R}" class="ring-bg"/>
+        <circle cx="70" cy="70" r="${R}" class="ring-fg"
+          stroke-dasharray="${C}"
+          stroke-dashoffset="${offset}"
+          transform="rotate(-90 70 70)"/>
+        <text x="70" y="70" class="ring-text" text-anchor="middle" dominant-baseline="central">${pct}%</text>
+      </svg>
+      <div class="ring-meta">
+        <div><strong>Последний замер:</strong> ${lastVal ?? '—'} см</div>
+        <div><strong>Старт:</strong> ${startVal ?? '—'} см</div>
+        <div><strong>Цель:</strong> 8 см</div>
+        <div><strong>До цели:</strong> ${lastVal != null ? Math.max(0, 8 - lastVal).toFixed(1) : '—'} см</div>
+      </div>
     </div>
     <div class="progress-card ${redDays ? 'flag-bad' : 'flag-ok'}">
       <strong>Красные флаги за 7 дней:</strong> ${redDays}
