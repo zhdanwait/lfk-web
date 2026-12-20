@@ -186,18 +186,40 @@ const fmtDate = (d) => d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
 // ===== Вкладка «Сегодня» =====
+// ===== Вкладка «Сегодня» =====
+let currentOffset = 0; // 0 = сегодня, 1 = завтра, -1 = вчера
+
 function renderToday() {
-  const wk = weekNumber(new Date());
+  const viewDate = new Date();
+  viewDate.setDate(viewDate.getDate() + currentOffset);
+  const wk = weekNumber(viewDate);
   const el = document.getElementById('tab-today');
+
   if (wk < 1 || wk > 6) {
-    el.innerHTML = `<div class="week-header"><h2>Вне плана</h2><p>План рассчитан на 20.12.2026 – 30.01.2027.</p></div>`;
+    el.innerHTML = `
+      <div class="week-header"><h2>Вне плана</h2>
+        <p>План рассчитан на 20.12.2026 – 30.01.2027.</p></div>
+      <div class="day-nav">
+        <button onclick="changeDay(-1)">←</button>
+        <span>${fmtDate(viewDate)}</span>
+        <button onclick="changeDay(1)">→</button>
+      </div>`;
     return;
   }
-  const plan = PLAN[wk];
-  const log = store.get('logs', {});
-  const dayLog = log[todayKey()] || { checklist: {} };
 
-  let html = `<div class="week-header"><h2>Неделя ${wk}</h2><p>Цель: ${plan.goal}</p></div>`;
+  const plan = PLAN[wk];
+  const dateKey = viewDate.toISOString().slice(0, 10);
+  const log = store.get('logs', {});
+  const dayLog = log[dateKey] || { checklist: {} };
+  const isToday = currentOffset === 0;
+
+  let html = `
+    <div class="day-nav">
+      <button onclick="changeDay(-1)">←</button>
+      <span>${fmtDate(viewDate)}${isToday ? ' (сегодня)' : ''}</span>
+      <button onclick="changeDay(1)">→</button>
+    </div>
+    <div class="week-header"><h2>Неделя ${wk}</h2><p>Цель: ${plan.goal}</p></div>`;
 
   for (const [blockName, exercises] of Object.entries(plan.blocks)) {
     html += `<div class="block"><h3>${blockName}</h3>`;
@@ -226,14 +248,19 @@ function renderToday() {
       const key = btn.dataset.key;
       const val = btn.dataset.val;
       const logs = store.get('logs', {});
-      const day = logs[todayKey()] || { checklist: {} };
+      const day = logs[dateKey] || { checklist: {} };
       day.checklist = day.checklist || {};
       day.checklist[key] = val;
-      logs[todayKey()] = day;
+      logs[dateKey] = day;
       store.set('logs', logs);
       renderToday();
     });
   });
+}
+
+function changeDay(delta) {
+  currentOffset += delta;
+  renderToday();
 }
 
 // ===== Вкладка «Замеры» =====
@@ -280,6 +307,13 @@ function renderLog() {
     </form>
     <h3 style="margin-top:20px">История</h3>
     ${historyHtml}
+    <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">
+  <button onclick="exportData()" style="flex:1; padding:12px; background:#2F5597; color:white; border:none; border-radius:8px">Экспорт JSON</button>
+  <label style="flex:1; padding:12px; background:#fff; border:1px solid #ccc; border-radius:8px; text-align:center">
+    Импорт
+    <input type="file" accept=".json" onchange="importData(this.files[0])" style="display:none">
+  </label>
+</div>
   `;
 
   el.querySelector('#log-form').addEventListener('submit', (e) => {
@@ -362,6 +396,52 @@ document.querySelectorAll('nav button').forEach(b => {
 
 document.getElementById('today-date').textContent = fmtDate(new Date());
 showTab('today');
+
+// ===== Экспорт / импорт =====
+function exportData() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    logs: store.get('logs', {}),
+    lastExport: Date.now()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lfk-backup-${todayKey()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  store.set('lastExport', Date.now());
+}
+
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data.logs) {
+        store.set('logs', data.logs);
+        alert('Данные импортированы');
+        showTab('today');
+      } else {
+        alert('В файле нет поля logs');
+      }
+    } catch (e) {
+      alert('Ошибка импорта: ' + e.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// напоминание об экспорте раз в неделю
+(function checkExportReminder() {
+  const last = store.get('lastExport', 0);
+  if (last && Date.now() - last > 7 * 86400000) {
+    if (confirm('Прошла неделя с последнего экспорта. Сделать резервную копию?')) {
+      exportData();
+    }
+  }
+})();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
