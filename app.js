@@ -5,159 +5,159 @@ const PLAN = {
   1: { goal: 'Возврат мобильности, ходьба с постепенной прибавкой',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '10–15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя', vol: '3 × 15' },
+           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '10–15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя', vol: '3 × 15', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Ходьба с опорой по необходимости', vol: '15→25 мин: 15,15,20,20,25,25; перекат «пятка–носок»' },
-           { name: 'Перенос веса на левую у опоры', vol: '5 × 15 с' },
-           { name: 'Полуприседы (45–60°)', vol: '2 × 10' },
-           { name: 'Шаги на ступеньку 10–15 см с опорой', vol: '2 × 10' },
-           { name: 'Велотренажёр / плавание (по желанию)', vol: '10–15 мин, если ходьба комфортна' },
+           { name: 'Ходьба с опорой по необходимости', vol: '15→25 мин: 15,15,20,20,25,25; перекат «пятка–носок»', target: 15 },
+           { name: 'Перенос веса на левую у опоры', vol: '5 × 15 с', target: 5 },
+           { name: 'Полуприседы (45–60°)', vol: '2 × 10', target: 20 },
+           { name: 'Шаги на ступеньку 10–15 см с опорой', vol: '2 × 10', target: 20 },
+           { name: 'Велотренажёр / плавание (по желанию)', vol: '10–15 мин, если ходьба комфортна', target: 10 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин, аккуратно вокруг перелома' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин через ткань' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин, аккуратно вокруг перелома', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин через ткань', target: 20 },
          ],
        }},
   2: { goal: 'Полная опора, восстановление переката через стопу',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '10–15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15, груз (книги) на коленях' },
+           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '10–15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15, груз (книги) на коленях', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Ходьба (костыли — только для улицы)', vol: '25→35 мин: 25,25,30,30,35,35' },
-           { name: 'Перенос веса на левую без опоры', vol: '5 × 15 с' },
-           { name: 'Полуприседы', vol: '3 × 10' },
-           { name: 'Шаги на ступеньку без опоры', vol: '3 × 10' },
-           { name: 'Баланс на левой ноге', vol: '3 × 15 с, сначала у опоры, потом без' },
+           { name: 'Ходьба (костыли — только для улицы)', vol: '25→35 мин: 25,25,30,30,35,35', target: 25 },
+           { name: 'Перенос веса на левую без опоры', vol: '5 × 15 с', target: 5 },
+           { name: 'Полуприседы', vol: '3 × 10', target: 30 },
+           { name: 'Шаги на ступеньку без опоры', vol: '3 × 10', target: 30 },
+           { name: 'Баланс на левой ноге', vol: '3 × 15 с, сначала у опоры, потом без', target: 3 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   3: { goal: 'Сила двух ног, ходьба до 45 мин',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15' },
+           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Ходьба без опоры', vol: '35→45 мин: 35,35,40,40,45,45' },
-           { name: 'Полуприседы', vol: '3 × 12' },
-           { name: 'Подъёмы на носки стоя на двух ногах', vol: '3 × 15' },
-           { name: 'Подъёмы на пятки стоя (носки на себя)', vol: '3 × 15' },
-           { name: 'Шаги на ступеньку без опоры', vol: '3 × 12' },
-           { name: 'Баланс на левой ноге', vol: '3 × 20 с, глаза закрыты' },
+           { name: 'Ходьба без опоры', vol: '35→45 мин: 35,35,40,40,45,45', target: 35 },
+           { name: 'Полуприседы', vol: '3 × 12', target: 36 },
+           { name: 'Подъёмы на носки стоя на двух ногах', vol: '3 × 15', target: 45 },
+           { name: 'Подъёмы на пятки стоя (носки на себя)', vol: '3 × 15', target: 45 },
+           { name: 'Шаги на ступеньку без опоры', vol: '3 × 12', target: 36 },
+           { name: 'Баланс на левой ноге', vol: '3 × 20 с, глаза закрыты', target: 3 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   4: { goal: 'Односторонняя сила, баланс, выравнивание походки',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15' },
+           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Ходьба обычным темпом', vol: '45–60 мин; таз ровный, перекат до конца' },
-           { name: 'Подъёмы на носки на левой (проба, у опоры)', vol: '2 × 10' },
-           { name: 'Выпады назад', vol: '2 × 10 на каждую ногу' },
-           { name: 'Полуприседы', vol: '3 × 15' },
-           { name: 'Баланс на подушке', vol: '3 × 20 с' },
-           { name: 'Ходьба спиной и боком', vol: '2 × 20 шагов' },
+           { name: 'Ходьба обычным темпом', vol: '45–60 мин; таз ровный, перекат до конца', target: 45 },
+           { name: 'Подъёмы на носки на левой (проба, у опоры)', vol: '2 × 10', target: 20 },
+           { name: 'Выпады назад', vol: '2 × 10 на каждую ногу', target: 20 },
+           { name: 'Полуприседы', vol: '3 × 15', target: 45 },
+           { name: 'Баланс на подушке', vol: '3 × 20 с', target: 3 },
+           { name: 'Ходьба спиной и боком', vol: '2 × 20 шагов', target: 40 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   5: { goal: 'Выносливость, скорость, функциональная работа',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15' },
+           { name: 'Тест «колено к стене» — замер', vol: '2–3 попытки, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Быстрая ходьба', vol: '40–60 мин, темп выше комфортного, без хромоты' },
-           { name: 'Подъёмы на носки на одной ноге', vol: '3 × 12' },
-           { name: 'Выпады вперёд и назад', vol: '3 × 10 на каждую' },
-           { name: 'Шаги на ступеньку 15–20 см', vol: '3 × 10' },
-           { name: 'Баланс на подушке/платформе', vol: '3 × 30 с' },
+           { name: 'Быстрая ходьба', vol: '40–60 мин, темп выше комфортного, без хромоты', target: 40 },
+           { name: 'Подъёмы на носки на одной ноге', vol: '3 × 12', target: 36 },
+           { name: 'Выпады вперёд и назад', vol: '3 × 10 на каждую', target: 30 },
+           { name: 'Шаги на ступеньку 15–20 см', vol: '3 × 10', target: 30 },
+           { name: 'Баланс на подушке/платформе', vol: '3 × 30 с', target: 3 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   6: { goal: 'Контрольные тесты готовности к 30.01',
        blocks: {
          'УТРО — мобильность и замер': [
-           { name: 'Контрольный замер «колено к стене»', vol: 'цель 8–10 см, в лист «Замеры»' },
-           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с' },
-           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с' },
-           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений' },
-           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин' },
-           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15' },
+           { name: 'Контрольный замер «колено к стене»', vol: 'цель 8–10 см, в лист «Замеры»', target: 3 },
+           { name: 'Растяжка икроножной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Растяжка камбаловидной у стены', vol: '3 × 45–60 с', target: 3 },
+           { name: 'Мобилизация голеностопа с ремнём', vol: '15 плавных движений', target: 15 },
+           { name: 'Перекат стопы на валике/бутылке', vol: '2 мин', target: 2 },
+           { name: 'Подъёмы на носки сидя с грузом', vol: '3 × 15', target: 45 },
          ],
          'ДЕНЬ — ходьба и силовая работа': [
-           { name: 'Контроль: замер «колено к стене»', vol: 'цель 8–10 см — зафиксировать 29.01' },
-           { name: 'Контроль: подъёмы на носки на левой', vol: 'цель 3 × 15 без боли' },
-           { name: 'Контроль: баланс на левой с закрытыми глазами', vol: 'цель 30 с' },
-           { name: 'Контроль: ходьба 30 мин', vol: 'без боли и хромоты — 28–29.01' },
-           { name: 'Поддержание между тестами', vol: 'быстрая ходьба 30–40 мин' },
+           { name: 'Контроль: замер «колено к стене»', vol: 'цель 8–10 см — зафиксировать 29.01', target: 3 },
+           { name: 'Контроль: подъёмы на носки на левой', vol: 'цель 3 × 15 без боли', target: 45 },
+           { name: 'Контроль: баланс на левой с закрытыми глазами', vol: 'цель 30 с', target: 3 },
+           { name: 'Контроль: ходьба 30 мин', vol: 'без боли и хромоты — 28–29.01', target: 30 },
+           { name: 'Поддержание между тестами', vol: 'быстрая ходьба 30–40 мин', target: 30 },
          ],
          'ВЕЧЕР — восстановление': [
-           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу' },
-           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%' },
-           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с' },
-           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с' },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин' },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин' },
+           { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
+           { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
+           { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
+           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
+           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
 };
@@ -183,64 +183,85 @@ const weekNumber = (date) => {
 };
 
 const fmtDate = (d) => d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
-const todayKey = () => new Date().toISOString().slice(0, 10);
+const todayKey = () => dateKeyOf(new Date());
+const dateKeyOf = (d) => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
 
-// ===== Вкладка «Сегодня» =====
-let currentOffset = 0; // 0 = сегодня, 1 = завтра, -1 = вчера
-
-function renderToday() {
-  const viewDate = new Date();
-  viewDate.setDate(viewDate.getDate() + currentOffset);
-  const wk = weekNumber(viewDate);
-  const el = document.getElementById('tab-today');
-
-  if (wk < 1 || wk > 6) {
-    el.innerHTML = `
-      <div class="week-header"><h2>Вне плана</h2>
-        <p>План рассчитан на 20.12.2026 – 30.01.2027.</p></div>
-      <div class="day-nav">
-        <button onclick="changeDay(-1)">←</button>
-        <span>${fmtDate(viewDate)}</span>
-        <button onclick="changeDay(1)">→</button>
-      </div>`;
-    return;
-  }
-
-  const plan = PLAN[wk];
-  const dateKey = viewDate.toISOString().slice(0, 10);
-  const log = store.get('logs', {});
-  const dayLog = log[dateKey] || { checklist: {} };
-  const isToday = currentOffset === 0;
-
-  let html = `
-    <div class="day-nav">
-      <button onclick="changeDay(-1)">←</button>
-      <span>${fmtDate(viewDate)}${isToday ? ' (сегодня)' : ''}</span>
-      <button onclick="changeDay(1)">→</button>
-    </div>
-    <div class="week-header"><h2>Неделя ${wk}</h2><p>Цель: ${plan.goal}</p></div>`;
-
-  for (const [blockName, exercises] of Object.entries(plan.blocks)) {
-    function blockEmoji(name) {
+function blockEmoji(name) {
   if (name.startsWith('УТРО')) return '🌅 ';
   if (name.startsWith('ДЕНЬ')) return '☀️ ';
   if (name.startsWith('ВЕЧЕР')) return '🌙 ';
   return '';
-    }
+}
+
+// ===== Вкладка «Сегодня» =====
+let currentDate = new Date();
+
+function setViewDate(dateStr) {
+  if (!dateStr) return;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  currentDate = new Date(y, m - 1, d);
+  renderToday();
+}
+
+function changeDay(delta) {
+  currentDate.setDate(currentDate.getDate() + delta);
+  renderToday();
+}
+
+function renderToday() {
+  const viewDate = new Date(currentDate);
+  const wk = weekNumber(viewDate);
+  const el = document.getElementById('tab-today');
+  const isToday = dateKeyOf(viewDate) === todayKey();
+  const dateStr = dateKeyOf(viewDate);
+
+  const navHtml = `
+    <div class="day-nav">
+      <button onclick="changeDay(-1)">←</button>
+      <input type="date" class="day-picker" value="${dateStr}"
+             onchange="setViewDate(this.value)">
+      <button onclick="changeDay(1)">→</button>
+    </div>
+    ${isToday ? '' : '<div class="day-hint">Вы смотрите не сегодняшний день</div>'}
+  `;
+
+  if (wk < 1 || wk > 6) {
+    el.innerHTML = `${navHtml}
+      <div class="week-header"><h2>Вне плана</h2>
+        <p>План рассчитан на 20.12.2026 – 30.01.2027.</p></div>`;
+    return;
+  }
+
+  const plan = PLAN[wk];
+  const log = store.get('logs', {});
+  const dayLog = log[dateStr] || { done: {} };
+
+  let html = `${navHtml}
+    <div class="week-header"><h2>Неделя ${wk}</h2><p>Цель: ${plan.goal}</p></div>`;
+
+  for (const [blockName, exercises] of Object.entries(plan.blocks)) {
     html += `<div class="block"><h3>${blockEmoji(blockName)}${blockName}</h3>`;
     exercises.forEach((ex, idx) => {
       const key = `${wk}_${blockName}_${idx}`;
-      const cur = dayLog.checklist[key] || '';
+      const done = dayLog.done?.[key] ?? '';
+      const pct = ex.target > 0 ? Math.min(100, Math.round((done / ex.target) * 100)) : 0;
+      const cls = done === '' ? '' : pct >= 100 ? 'done-full' : pct > 0 ? 'done-part' : '';
       html += `
-        <div class="exercise">
+        <div class="exercise ${cls}">
           <div class="name">
             ${ex.name}
             <div class="vol">${ex.vol}</div>
           </div>
-          <div class="status-group">
-            <button data-key="${key}" data-val="✓" class="${cur==='✓'?'active-ok':''}">✓</button>
-            <button data-key="${key}" data-val="—" class="${cur==='—'?'active-skip':''}">—</button>
-            <button data-key="${key}" data-val="✗" class="${cur==='✗'?'active-fail':''}">✗</button>
+          <div class="done-group">
+            <input type="number" class="done-input" min="0" max="${ex.target}"
+              value="${done}" placeholder="0"
+              data-key="${key}" data-target="${ex.target}">
+            <div class="done-target">/ ${ex.target}</div>
           </div>
         </div>`;
     });
@@ -248,28 +269,24 @@ function renderToday() {
   }
   el.innerHTML = html;
 
-  el.querySelectorAll('.status-group button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.key;
-      const val = btn.dataset.val;
+  el.querySelectorAll('.done-input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const key = inp.dataset.key;
+      const val = inp.value === '' ? '' : Math.max(0, Math.min(+inp.dataset.target, +inp.value));
       const logs = store.get('logs', {});
-      const day = logs[dateKey] || { checklist: {} };
-      day.checklist = day.checklist || {};
-      day.checklist[key] = val;
-      logs[dateKey] = day;
+      const day = logs[dateStr] || { done: {} };
+      day.done = day.done || {};
+      if (val === '' || val === 0) delete day.done[key];
+      else day.done[key] = val;
+      logs[dateStr] = day;
       store.set('logs', logs);
       renderToday();
     });
   });
 }
 
-function changeDay(delta) {
-  currentOffset += delta;
-  renderToday();
-}
-
 // ===== Вкладка «Замеры» =====
-let editingDate = null; // null = новая запись, иначе — дата редактируемой
+let editingDate = null;
 
 function renderLog() {
   const el = document.getElementById('tab-log');
@@ -371,6 +388,7 @@ function renderProgress() {
   const el = document.getElementById('tab-progress');
   const logs = store.get('logs', {});
   const dates = Object.keys(logs).sort();
+
   const first = dates.find(k => logs[k].kneeLeft != null);
   const last = [...dates].reverse().find(k => logs[k].kneeLeft != null);
   const startVal = first ? logs[first].kneeLeft : null;
@@ -378,6 +396,32 @@ function renderProgress() {
   const progress = (startVal && lastVal && 8 > startVal)
     ? Math.min(100, (lastVal - startVal) / (8 - startVal) * 100) : 0;
   const pct = Math.round(progress);
+
+  const R = 54, C = 2 * Math.PI * R;
+  const offset1 = C * (1 - progress / 100);
+
+  const todayDone = logs[todayKey()]?.done || {};
+  const wk = weekNumber(new Date());
+  let todaySum = 0, todayTarget = 0;
+  if (PLAN[wk]) {
+    for (const [blockName, exercises] of Object.entries(PLAN[wk].blocks)) {
+      exercises.forEach((ex, idx) => {
+        const key = `${wk}_${blockName}_${idx}`;
+        todayTarget += ex.target;
+        todaySum += Number(todayDone[key]) || 0;
+      });
+    }
+  }
+  const volPct = todayTarget > 0 ? Math.min(100, Math.round(todaySum / todayTarget * 100)) : 0;
+  const offset2 = C * (1 - volPct / 100);
+
+  let weekSum = 0;
+  dates.forEach(k => {
+    if (weekNumber(new Date(k)) === wk) {
+      const d = logs[k]?.done || {};
+      for (const v of Object.values(d)) weekSum += Number(v) || 0;
+    }
+  });
 
   const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
   let redDays = 0;
@@ -388,28 +432,38 @@ function renderProgress() {
     }
   });
 
-  // SVG-кольцо
-  const R = 54;
-  const C = 2 * Math.PI * R;
-  const offset = C * (1 - progress / 100);
-
   el.innerHTML = `
     <div class="progress-card progress-ring-card">
       <svg class="progress-ring" viewBox="0 0 140 140">
         <circle cx="70" cy="70" r="${R}" class="ring-bg"/>
         <circle cx="70" cy="70" r="${R}" class="ring-fg"
-          stroke-dasharray="${C}"
-          stroke-dashoffset="${offset}"
+          stroke-dasharray="${C}" stroke-dashoffset="${offset1}"
           transform="rotate(-90 70 70)"/>
         <text x="70" y="70" class="ring-text" text-anchor="middle" dominant-baseline="central">${pct}%</text>
       </svg>
       <div class="ring-meta">
-        <div><strong>Последний замер:</strong> ${lastVal ?? '—'} см</div>
-        <div><strong>Старт:</strong> ${startVal ?? '—'} см</div>
-        <div><strong>Цель:</strong> 8 см</div>
-        <div><strong>До цели:</strong> ${lastVal != null ? Math.max(0, 8 - lastVal).toFixed(1) : '—'} см</div>
+        <div><strong>Колено к стене</strong></div>
+        <div>Последний: ${lastVal ?? '—'} см</div>
+        <div>Старт: ${startVal ?? '—'} см</div>
+        <div>Цель: 8 см</div>
       </div>
     </div>
+
+    <div class="progress-card progress-ring-card">
+      <svg class="progress-ring" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="${R}" class="ring-bg"/>
+        <circle cx="70" cy="70" r="${R}" class="ring-fg ring-fg-vol"
+          stroke-dasharray="${C}" stroke-dashoffset="${offset2}"
+          transform="rotate(-90 70 70)"/>
+        <text x="70" y="70" class="ring-text" text-anchor="middle" dominant-baseline="central">${volPct}%</text>
+      </svg>
+      <div class="ring-meta">
+        <div><strong>Объём за сегодня</strong></div>
+        <div>Сделано: ${todaySum} / ${todayTarget}</div>
+        <div>За неделю: ${weekSum}</div>
+      </div>
+    </div>
+
     <div class="progress-card ${redDays ? 'flag-bad' : 'flag-ok'}">
       <strong>Красные флаги за 7 дней:</strong> ${redDays}
       <div>${redDays ? '⚠ К врачу' : '✓ Норма'}</div>
@@ -438,9 +492,6 @@ function showTab(name) {
 document.querySelectorAll('nav button').forEach(b => {
   b.addEventListener('click', () => showTab(b.dataset.tab));
 });
-
-document.getElementById('today-date').textContent = fmtDate(new Date());
-showTab('today');
 
 // ===== Экспорт / импорт =====
 function exportData() {
@@ -478,7 +529,6 @@ function importData(file) {
   reader.readAsText(file);
 }
 
-// напоминание об экспорте раз в неделю
 (function checkExportReminder() {
   const last = store.get('lastExport', 0);
   if (last && Date.now() - last > 7 * 86400000) {
@@ -487,6 +537,10 @@ function importData(file) {
     }
   }
 })();
+
+// ===== Старт =====
+document.getElementById('today-date').textContent = fmtDate(new Date());
+showTab('today');
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
