@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ЛФК">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>ЛФК-реабилитация</title>
+</head>
+<body>
+<header>
+  <h1>ЛФК-реабилитация</h1>
+  <div id="today-date"></div>
+</header>
+
+<nav>
+  <button data-tab="today" class="active">Сегодня</button>
+  <button data-tab="log">Замеры</button>
+  <button data-tab="progress">Прогресс</button>
+</nav>
+
+<main>
+  <section id="tab-today"></section>
+  <section id="tab-log" hidden></section>
+  <section id="tab-progress" hidden></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
