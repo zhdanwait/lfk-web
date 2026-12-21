@@ -1,5 +1,5 @@
 // ===== Данные =====
-const START_DATE = new Date('2026-12-20');
+const START_DATE = new Date(2026, 11, 20); // 20 декабря 2026, локальная полночь
 
 const PLAN = {
   1: { goal: 'Возврат мобильности, ходьба с постепенной прибавкой',
@@ -17,15 +17,12 @@ const PLAN = {
            { name: 'Перенос веса на левую у опоры', vol: '5 × 15 с', target: 5 },
            { name: 'Полуприседы (45–60°)', vol: '2 × 10', target: 20 },
            { name: 'Шаги на ступеньку 10–15 см с опорой', vol: '2 × 10', target: 20 },
-           { name: 'Велотренажёр / плавание (по желанию)', vol: '10–15 мин, если ходьба комфортна', target: 10 },
          ],
          'ВЕЧЕР — восстановление': [
            { name: 'Подъём прямой ноги лёжа', vol: '3 × 10–15 на каждую ногу', target: 30 },
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин, аккуратно вокруг перелома', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин через ткань', target: 20 },
          ],
        }},
   2: { goal: 'Полная опора, восстановление переката через стопу',
@@ -50,8 +47,6 @@ const PLAN = {
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   3: { goal: 'Сила двух ног, ходьба до 45 мин',
@@ -77,8 +72,6 @@ const PLAN = {
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   4: { goal: 'Односторонняя сила, баланс, выравнивание походки',
@@ -104,8 +97,6 @@ const PLAN = {
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   5: { goal: 'Выносливость, скорость, функциональная работа',
@@ -130,8 +121,6 @@ const PLAN = {
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
   6: { goal: 'Контрольные тесты готовности к 30.01',
@@ -156,8 +145,6 @@ const PLAN = {
            { name: 'Изометрия стопы в 4 направлениях', vol: '10 × 5–7 с, ~50%', target: 10 },
            { name: 'Растяжка с полотенцем, прямое колено', vol: '3 × 30 с', target: 3 },
            { name: 'Растяжка с полотенцем, согнутое колено', vol: '3 × 30 с', target: 3 },
-           { name: 'Самомассаж голени и стопы', vol: '3–4 мин', target: 3 },
-           { name: 'Возвышенное положение', vol: '20–30 мин; при отёке лёд 15 мин', target: 20 },
          ],
        }},
 };
@@ -174,22 +161,24 @@ const store = {
 // ===== Утилиты =====
 const weekNumber = (date) => {
   const d = new Date(date);
-  const day = (d.getDay() + 6) % 7;
-  d.setDate(d.getDate() - day);
+  d.setHours(0, 0, 0, 0);
   const start = new Date(START_DATE);
-  const sday = (start.getDay() + 6) % 7;
-  start.setDate(start.getDate() - sday);
-  return Math.floor((d - start) / (7 * 86400000)) + 1;
+  start.setHours(0, 0, 0, 0);
+  const diffDays = Math.floor((d - start) / 86400000);
+  return Math.floor(diffDays / 7) + 1;
 };
 
 const fmtDate = (d) => d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
-const todayKey = () => dateKeyOf(new Date());
+
+// ЛОКАЛЬНЫЙ ключ даты — без UTC-сдвига
 const dateKeyOf = (d) => {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 };
+
+const todayKey = () => dateKeyOf(new Date());
 
 function blockEmoji(name) {
   if (name.startsWith('УТРО')) return '🌅 ';
@@ -302,8 +291,9 @@ function renderLog() {
     if (d.swellingAM >= 2) flags.push('отёк утро ≥2');
     if (d.swellingPM >= 2) flags.push('отёк вечер ≥2');
     return `<div class="history-item">
-      <div class="date">${fmtDate(new Date(k))}
+      <div class="date">${fmtDate(new Date(k + 'T00:00:00'))}
         <button onclick="editLog('${k}')" style="float:right; border:none; background:none; color:#2F5597; font-size:13px">✎</button>
+        <button onclick="deleteLog('${k}')" style="float:right; border:none; background:none; color:#c00; font-size:13px; margin-right:6px">🗑</button>
       </div>
       <div>КС левая: ${d.kneeLeft ?? '—'} см, правая: ${d.kneeRight ?? '—'} см</div>
       <div>Боль: ${d.pain ?? '—'}, отёк утро: ${d.swellingAM ?? '—'}, вечер: ${d.swellingPM ?? '—'}</div>
@@ -383,12 +373,22 @@ function cancelEdit() {
   renderLog();
 }
 
+function deleteLog(dateKey) {
+  if (!confirm(`Удалить запись за ${fmtDate(new Date(dateKey + 'T00:00:00'))}?`)) return;
+  const logs = store.get('logs', {});
+  delete logs[dateKey];
+  store.set('logs', logs);
+  if (editingDate === dateKey) editingDate = null;
+  renderLog();
+}
+
 // ===== Вкладка «Прогресс» =====
 function renderProgress() {
   const el = document.getElementById('tab-progress');
   const logs = store.get('logs', {});
   const dates = Object.keys(logs).sort();
 
+  // --- кольцо 1: колено к стене ---
   const first = dates.find(k => logs[k].kneeLeft != null);
   const last = [...dates].reverse().find(k => logs[k].kneeLeft != null);
   const startVal = first ? logs[first].kneeLeft : null;
@@ -400,6 +400,7 @@ function renderProgress() {
   const R = 54, C = 2 * Math.PI * R;
   const offset1 = C * (1 - progress / 100);
 
+  // --- кольцо 2: объём за сегодня ---
   const todayDone = logs[todayKey()]?.done || {};
   const wk = weekNumber(new Date());
   let todaySum = 0, todayTarget = 0;
@@ -417,7 +418,7 @@ function renderProgress() {
 
   let weekSum = 0;
   dates.forEach(k => {
-    if (weekNumber(new Date(k)) === wk) {
+    if (weekNumber(new Date(k + 'T00:00:00')) === wk) {
       const d = logs[k]?.done || {};
       for (const v of Object.values(d)) weekSum += Number(v) || 0;
     }
@@ -426,11 +427,64 @@ function renderProgress() {
   const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
   let redDays = 0;
   dates.forEach(k => {
-    if (new Date(k) >= weekAgo) {
+    if (new Date(k + 'T00:00:00') >= weekAgo) {
       const d = logs[k];
       if (d.pain === 3 || d.swellingAM >= 2) redDays++;
     }
   });
+
+  // --- дневной отчёт за весь период ---
+  const REPORT_START = new Date(2026, 11, 20);
+  const REPORT_END = new Date(2027, 0, 30);
+  const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+
+  let reportRows = '';
+  let totalDays = 0, closedDays = 0, partialDays = 0, emptyDays = 0, totalDone = 0, totalTarget = 0;
+
+  for (let d = new Date(REPORT_START); d <= REPORT_END; d.setDate(d.getDate() + 1)) {
+    const key = dateKeyOf(d);
+    const dayWk = weekNumber(d);
+    const plan = PLAN[dayWk];
+    if (!plan) continue;
+
+    let done = 0, target = 0;
+    for (const [blockName, exercises] of Object.entries(plan.blocks)) {
+      exercises.forEach((ex, idx) => {
+        target += ex.target;
+        done += Number(logs[key]?.done?.[`${dayWk}_${blockName}_${idx}`]) || 0;
+      });
+    }
+
+    const dayPct = target > 0 ? Math.min(100, Math.round(done / target * 100)) : 0;
+    let status, statusClass;
+    if (dayPct >= 100) { status = '✓ Закрыт'; statusClass = 'rep-full'; closedDays++; }
+    else if (dayPct > 0) { status = '◐ Частично'; statusClass = 'rep-part'; partialDays++; }
+    else { status = '— Пусто'; statusClass = 'rep-empty'; emptyDays++; }
+
+    const isFuture = d > today;
+    const isToday = dateKeyOf(d) === todayKey();
+    const rowClass = isToday ? 'rep-today' : (isFuture ? 'rep-future' : '');
+
+    totalDays++;
+    totalDone += done;
+    totalTarget += target;
+
+    reportRows += `
+      <tr class="${rowClass}">
+        <td>${fmtDate(d)}${isToday ? ' <span class="rep-badge">сегодня</span>' : ''}</td>
+        <td>${dayNames[d.getDay()]}</td>
+        <td>${dayWk}</td>
+        <td>${done} / ${target}</td>
+        <td>
+          <div class="rep-bar"><div style="width:${dayPct}%" class="rep-bar-fill"></div></div>
+          <span class="rep-pct">${dayPct}%</span>
+        </td>
+        <td class="${statusClass}">${status}</td>
+      </tr>`;
+  }
+
+  const overallPct = totalTarget > 0 ? Math.round(totalDone / totalTarget * 100) : 0;
 
   el.innerHTML = `
     <div class="progress-card progress-ring-card">
@@ -461,6 +515,27 @@ function renderProgress() {
         <div><strong>Объём за сегодня</strong></div>
         <div>Сделано: ${todaySum} / ${todayTarget}</div>
         <div>За неделю: ${weekSum}</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <strong>📅 Отчёт по дням (20.12.2026 – 30.01.2027)</strong>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:13px; margin:10px 0">
+        <span>Всего дней: <strong>${totalDays}</strong></span>
+        <span>✅ Закрыто: <strong>${closedDays}</strong></span>
+        <span>◐ Частично: <strong>${partialDays}</strong></span>
+        <span>— Пусто: <strong>${emptyDays}</strong></span>
+        <span>📊 Общий прогресс: <strong>${overallPct}%</strong></span>
+      </div>
+      <div style="overflow-x:auto; margin-top:8px">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Дата</th><th>День</th><th>Нед.</th><th>Сделано / Цель</th><th>%</th><th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>${reportRows}</tbody>
+        </table>
       </div>
     </div>
 
