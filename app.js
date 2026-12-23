@@ -187,6 +187,35 @@ function blockEmoji(name) {
   return '';
 }
 
+// ===== Трекер курения =====
+const SMOKING_START = new Date(2026, 11, 23); // 23.12.2026
+const SMOKING_END   = new Date(2027, 0, 30);  // 30.01.2027
+
+// ===== Трекер курения =====
+function buildSmokingPlan() {
+  const plan = [];
+  const add = (startDate, days, stage, target) => {
+    for (let i = 0; i < days; i++) {
+      const d = new Date(startDate);
+      d.setDate(d.getDate() + i);
+      plan.push({ date: dateKeyOf(d), stage, target });
+    }
+  };
+  add(new Date(2026, 11, 23), 7, 'Адаптация', null);       // 23–29.12
+  add(new Date(2026, 11, 30), 3, 'Снижение −2', 12);        // 30.12–01.01
+  add(new Date(2027, 0, 2),  3, 'Снижение −2', 10);        // 02–04.01
+  add(new Date(2027, 0, 5),  3, 'Снижение −2', 8);         // 05–07.01
+  add(new Date(2027, 0, 8),  3, 'Снижение −2', 6);         // 08–10.01
+  add(new Date(2027, 0, 11), 3, 'Дожим', 5);               // 11–13.01
+  add(new Date(2027, 0, 14), 3, 'Дожим', 4);               // 14–16.01
+  add(new Date(2027, 0, 17), 3, 'Дожим', 3);               // 17–19.01
+  add(new Date(2027, 0, 20), 3, 'Дожим', 2);               // 20–22.01
+  add(new Date(2027, 0, 23), 3, 'Последний стик', 1);      // 23–25.01
+  add(new Date(2027, 0, 26), 5, 'НОЛЬ', 0);                // 26–30.01
+  return plan;
+}
+const SMOKING_PLAN = buildSmokingPlan();
+
 // ===== Вкладка «Сегодня» =====
 let currentDate = new Date();
 
@@ -553,15 +582,130 @@ function renderProgress() {
   `;
 }
 
+// ===== Вкладка «Курение» =====
+function renderSmoking() {
+  const el = document.getElementById('tab-smoking');
+  const data = store.get('smoking', {});
+  const today = todayKey();
+  const todayPlan = SMOKING_PLAN.find(p => p.date === today);
+
+  // --- верхняя сводка ---
+  const todayRec = data[today] || {};
+  const todayFact = todayRec.fact || '';
+  const todayCount = todayRec.count ?? '';
+  const todayNote = todayRec.note || '';
+
+  let summaryHtml = '';
+  if (todayPlan) {
+    summaryHtml = `
+      <div class="smoke-card">
+        <div class="smoke-head">
+          <strong>Сегодня · ${todayPlan.stage}</strong>
+          <span class="smoke-target">${todayPlan.target === null ? 'фиксируй фактическое' : 'цель ' + todayPlan.target}</span>
+        </div>
+        <form id="smoke-form" class="smoke-form">
+          <label>Факт дня</label>
+          <div class="smoke-fact-group">
+            <button type="button" data-fact="✓" class="${todayFact==='✓'?'active-ok':''}">✓ По плану</button>
+            <button type="button" data-fact="~" class="${todayFact==='~'?'active-part':''}">~ Частично</button>
+            <button type="button" data-fact="✗" class="${todayFact==='✗'?'active-fail':''}">✗ Срыв</button>
+          </div>
+          <label>Сколько выкурил (стиков)</label>
+          <input type="number" name="count" min="0" value="${todayCount}" placeholder="0">
+          <label>Заметки</label>
+          <textarea name="note" rows="2">${todayNote}</textarea>
+          <button type="submit">Сохранить</button>
+        </form>
+      </div>`;
+  } else {
+    summaryHtml = `<div class="smoke-card"><em>Сегодня вне периода трекера (23.12.2026 – 30.01.2027).</em></div>`;
+  }
+
+  // --- отчёт по дням ---
+  let rows = '';
+  SMOKING_PLAN.forEach(p => {
+    const rec = data[p.date] || {};
+    const fact = rec.fact || '';
+    const count = rec.count ?? '';
+    const cls = fact === '✓' ? 'rep-full' : fact === '~' ? 'rep-part' : fact === '✗' ? 'rep-empty' : '';
+    const factLabel = fact === '✓' ? '✓ По плану' : fact === '~' ? '~ Частично' : fact === '✗' ? '✗ Срыв' : '—';
+    const isToday = p.date === today;
+    rows += `
+      <tr class="${isToday ? 'rep-today' : ''}">
+        <td>${fmtDate(new Date(p.date + 'T00:00:00'))}</td>
+        <td>${p.stage}</td>
+        <td>${p.target === null ? '—' : p.target}</td>
+        <td>${count === '' ? '—' : count}</td>
+        <td class="${cls}">${factLabel}</td>
+        <td>${rec.note || ''}</td>
+      </tr>`;
+  });
+
+  el.innerHTML = `
+    ${summaryHtml}
+    <div class="progress-card">
+      <strong>📅 Дневник (23.12.2026 – 30.01.2027)</strong>
+      <div style="overflow-x:auto; margin-top:8px">
+        <table class="rep-table">
+          <thead><tr><th>Дата</th><th>Этап</th><th>Цель</th><th>Факт</th><th>Статус</th><th>Заметки</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="progress-card">
+      <strong>Памятка</strong>
+      <ul style="margin:8px 0 0; padding-left:18px; font-size:13px; line-height:1.6">
+        <li>Не носить айкос в кармане — держать в сумке.</li>
+        <li>Не курить вейп «иногда» — двойное использование ломает план.</li>
+        <li>Алкоголь — главный враг первой недели.</li>
+        <li>Тяга живёт 3–5 минут и проходит сама.</li>
+        <li>Кашель с мокротой — норма восстановления слизистой.</li>
+        <li>8-800-200-0-200 — бесплатная помощь в отказе от табака.</li>
+      </ul>
+    </div>
+  `;
+
+  // обработчики формы
+  const form = el.querySelector('#smoke-form');
+  if (form) {
+    const factButtons = form.querySelectorAll('.smoke-fact-group button');
+    factButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        factButtons.forEach(b => {
+          b.classList.remove('active-ok', 'active-part', 'active-fail');
+        });
+        const f = btn.dataset.fact;
+        btn.classList.add(f === '✓' ? 'active-ok' : f === '~' ? 'active-part' : 'active-fail');
+        form.dataset.fact = f;
+      });
+    });
+    if (todayFact) form.dataset.fact = todayFact;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = store.get('smoking', {});
+      const rec = data[today] || {};
+      rec.fact = form.dataset.fact || '';
+      rec.count = fd.get('count') !== '' ? +fd.get('count') : null;
+      rec.note = fd.get('note') || '';
+      data[today] = rec;
+      store.set('smoking', data);
+      renderSmoking();
+    });
+  }
+}
+
 // ===== Навигация =====
 function showTab(name) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  ['today', 'log', 'progress'].forEach(t => {
+  ['today', 'log', 'progress', 'smoking'].forEach(t => {
     document.getElementById('tab-' + t).hidden = (t !== name);
   });
   if (name === 'today') renderToday();
   if (name === 'log') renderLog();
   if (name === 'progress') renderProgress();
+  if (name === 'smoking') renderSmoking();
 }
 
 document.querySelectorAll('nav button').forEach(b => {
@@ -573,6 +717,7 @@ function exportData() {
   const data = {
     exportedAt: new Date().toISOString(),
     logs: store.get('logs', {}),
+    smoking: store.get('smoking', {}),
     lastExport: Date.now()
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -590,12 +735,20 @@ function importData(file) {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
+      let imported = 0;
       if (data.logs) {
         store.set('logs', data.logs);
+        imported++;
+      }
+      if (data.smoking) {
+        store.set('smoking', data.smoking);
+        imported++;
+      }
+      if (imported === 0) {
+        alert('В файле нет данных logs или smoking');
+      } else {
         alert('Данные импортированы');
         showTab('today');
-      } else {
-        alert('В файле нет поля logs');
       }
     } catch (e) {
       alert('Ошибка импорта: ' + e.message);

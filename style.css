@@ -435,3 +435,153 @@ form button[type=submit]:active {
 
 /* ===== Второе кольцо ===== */
 .ring-fg-vol { stroke: #ff9500; }
+
+/* ===== Отчёт по дням ===== */
+.rep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rep-table th {
+  text-align: left;
+  padding: 8px 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  color: var(--muted);
+  border-bottom: 1px solid #e0e0e5;
+  white-space: nowrap;
+}
+.rep-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  white-space: nowrap;
+}
+.rep-table tr.rep-today { background: #eef4ff; }
+.rep-table tr.rep-future { opacity: .55; }
+.rep-bar {
+  width: 60px;
+  height: 6px;
+  background: #e8e8ed;
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.rep-bar-fill { height: 100%; background: linear-gradient(90deg, #34c759, #28a745); }
+.rep-pct { font-size: 12px; color: var(--muted); }
+.rep-full { color: var(--ok); font-weight: 600; }
+.rep-part { color: #b8860b; font-weight: 600; }
+.rep-empty { color: var(--muted); }
+.rep-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  .rep-table th { border-bottom-color: #3a3a3c; }
+  .rep-table td { border-bottom-color: #2c2c2e; }
+  .rep-table tr.rep-today { background: #1a2a44; }
+  .rep-bar { background: #2c2c2e; }
+}
+
+/* ===== Трекер курения ===== */
+.smoke-card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.smoke-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.smoke-target {
+  font-size: 12px;
+  color: var(--muted);
+}
+.smoke-form label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+.smoke-form input, .smoke-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1.5px solid #e0e0e5;
+  border-radius: 10px;
+  background: #fafafa;
+  font-family: inherit;
+}
+.smoke-form button[type=submit] {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.smoke-fact-group {
+  display: flex;
+  gap: 6px;
+}
+.smoke-fact-group button {
+  flex: 1;
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d1d6;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all .15s ease;
+}
+.smoke-fact-group button:active { transform: scale(.96); }
+.smoke-fact-group button.active-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.smoke-fact-group button.active-part {
+  background: #fff3cd;
+  border-color: #ff9500;
+  color: #b8860b;
+}
+.smoke-fact-group button.active-fail {
+  background: var(--fail-bg);
+  border-color: var(--fail);
+  color: var(--fail);
+}
+@media (prefers-color-scheme: dark) {
+  .smoke-form label { color: #ccc; }
+  .smoke-form input, .smoke-form textarea {
+    background: #2c2c2e;
+    border-color: #3a3a3c;
+    color: #fff;
+  }
+  .smoke-fact-group button {
+    background: #2c2c2e;
+    border-color: #3a3a3c;
+    color: #8e8e93;
+  }
+  .smoke-fact-group button.active-part {
+    background: #3a2f00;
+    color: #ffd60a;
+  }
+}
